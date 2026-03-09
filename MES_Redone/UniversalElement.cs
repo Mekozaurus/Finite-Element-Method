@@ -58,7 +58,6 @@ namespace MES_Redone
                     eta_nodes[pcIndex] = eta;
                     weights[pcIndex] = weights1d[i] * weights1d[j];
 
-                    //funkcje ksztaltu
 
                     N[pcIndex, 0] = 0.25 * (1.0 - xi) * (1.0 - eta);
                     N[pcIndex, 1] = 0.25 * (1.0 + xi) * (1.0 - eta);
@@ -111,19 +110,15 @@ namespace MES_Redone
             {
                 double t = nodes1d[pc];
 
-                // Bok 1 (eta = -1, węzły 1-2):
                 SurfaceList[0].N_values[pc, 0] = 0.5 * (1.0 - t); // N1
                 SurfaceList[0].N_values[pc, 1] = 0.5 * (1.0 + t); // N2
 
-                // Bok 2 (xi = 1, węzły 2-3):
                 SurfaceList[1].N_values[pc, 1] = 0.5 * (1.0 - t); // N2 
                 SurfaceList[1].N_values[pc, 2] = 0.5 * (1.0 + t); // N3
 
-                // Bok 3 (eta = 1, węzły 3-4):
                 SurfaceList[2].N_values[pc, 2] = 0.5 * (1.0 + t); // N3
                 SurfaceList[2].N_values[pc, 3] = 0.5 * (1.0 - t); // N4
 
-                // Bok 4 (xi = -1, węzły 4-1):
                 SurfaceList[3].N_values[pc, 3] = 0.5 * (1.0 + t); // N4 
                 SurfaceList[3].N_values[pc, 0] = 0.5 * (1.0 - t); // N1
             }

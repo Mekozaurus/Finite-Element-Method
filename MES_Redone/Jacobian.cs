@@ -20,18 +20,16 @@ namespace MES_Redone
             J[0, 0] = J[0, 1] = J[1, 0] = J[1, 1] = 0.0;
             J1[0, 0] = J1[0, 1] = J1[1, 0] = J1[1, 1] = 0.0;
 
-            for (int i = 0; i < 4; i++) //petla po 4 funkcjach kształtu
+            for (int i = 0; i < 4; i++) 
             {
                 double dn_dxi_i = UniversalElement.dn_dxi[pcIndex, i];
                 double dn_deta_i = UniversalElement.dn_deta[pcIndex, i];
                 double nodeX_i = elementNodes[i].X;
                 double nodeY_i = elementNodes[i].Y;
 
-                //pochodne wzgledem Xi
                 J[0, 0] += dn_dxi_i * nodeX_i;
                 J[0, 1] += dn_dxi_i * nodeY_i;
 
-                //pochodne wzgledem Eta
                 J[1, 0] += dn_deta_i * nodeX_i;
                 J[1, 1] += dn_deta_i * nodeY_i;
             }
@@ -46,24 +44,21 @@ namespace MES_Redone
             J1[1, 1] = invDetJ * J[0, 0];
         }
 
-        //drugi konstruktor jest po to, żeby policzyc dn/dx i dn/dy bez mordowania sie ze zmianą wszystkiego w kodzie 
         public Jacobian(UniversalElement UniversalElement, int pcIndex, List<Node> elementNodes, bool calculateGlobalDerivatives)
         {
             J[0, 0] = J[0, 1] = J[1, 0] = J[1, 1] = 0.0;
             J1[0, 0] = J1[0, 1] = J1[1, 0] = J1[1, 1] = 0.0;
 
-            for (int i = 0; i < 4; i++) //petla po 4 funkcjach kształtu
+            for (int i = 0; i < 4; i++) 
             {
                 double dn_dxi_i = UniversalElement.dn_dxi[pcIndex, i];
                 double dn_deta_i = UniversalElement.dn_deta[pcIndex, i];
                 double nodeX_i = elementNodes[i].X;
                 double nodeY_i = elementNodes[i].Y;
 
-                // Pochodne względem Xi
                 J[0, 0] += dn_dxi_i * nodeX_i;
                 J[0, 1] += dn_dxi_i * nodeY_i;
 
-                //Pochodne względem Eta
                 J[1, 0] += dn_deta_i * nodeX_i;
                 J[1, 1] += dn_deta_i * nodeY_i;
             }

@@ -48,10 +48,8 @@
 
             Console.WriteLine("\n=== ROZPOCZĘCIE SYMULACJI CZASOWEJ ===");
 
-            //petla czasu
             for (double time = dT; time <= totalTime; time += dT)
             {
-                //przygotowanie wektora efektywnego: B = ([C]/dT)*t0 - {P}
                 double[] B = new double[n];
                 for (int i = 0; i < n; i++)
                 {
@@ -63,13 +61,10 @@
                     B[i] = sumC_t0 + grid.GlobalP[i];
                 }
 
-                //ROZWIĄZANIE UKŁADU RÓWNAŃ
                 double[] t1 = GaussSolver.Solve(A, B);
 
-                //WYŚWIETLENIE WYNIKÓW (Min i Max temp)
                 Console.WriteLine($"Czas: {time,5}s | Min: {t1.Min(),8:F10} | Max: {t1.Max(),8:F10}");
 
-                //NADPISANIE t0 DLA KOLEJNEGO KROKU
                 t0 = t1;
             }
 
