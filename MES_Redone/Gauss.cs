@@ -70,7 +70,6 @@ namespace MES_Redone
                     throw new ArgumentException("Niepoprawna liczba punktów (obsługiwane: 1, 2 lub 3).");
             }
 
-            // mapowanie z [-1,1] do [a,b] 
             double xm = 0.5 * (a + b);
             double xr = 0.5 * (b - a); // Jacobian: dx/dXi = (b-a)/2
 

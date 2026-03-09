@@ -46,7 +46,6 @@ namespace MES_Redone
                     continue;
                 }
 
-                // wczytywanie
                 if (line.StartsWith("SimulationTime")) GlobalData.SimulationTime = double.Parse(line.Split()[1], culture);
                 else if (line.StartsWith("SimulationStepTime")) GlobalData.SimulationStepTime = double.Parse(line.Split()[1], culture);
                 else if (line.StartsWith("Conductivity")) GlobalData.Conductivity = double.Parse(line.Split()[1], culture);
@@ -58,7 +57,6 @@ namespace MES_Redone
                 else if (line.StartsWith("Nodes number")) GlobalData.NodesNumber = int.Parse(line.Split()[2]);
                 else if (line.StartsWith("Elements number")) GlobalData.ElementsNumber = int.Parse(line.Split()[2]);
 
-                // wezly
                 else if (line.StartsWith("*Node"))
                 {
                     i++;
@@ -77,7 +75,6 @@ namespace MES_Redone
                     continue;
                 }
 
-                // elementy
                 else if (line.StartsWith("*Element"))
                 {
                     i++;
@@ -101,7 +98,6 @@ namespace MES_Redone
                     continue;
                 }
 
-                // warunki brzegowe
                 else if (line.StartsWith("*BC"))
                 {
                     i++;
@@ -144,7 +140,6 @@ namespace MES_Redone
             }
         }
 
-        //ponizsze glownie do wyswietlania
         public void CalculateElementJacobians(Grid grid, Element element, UniversalElement UniversalElement)
         {
             List<Node> elementNodes = new List<Node>();
@@ -190,7 +185,6 @@ namespace MES_Redone
 
         }
 
-        //---------------------------H---------------------
 
         public void CalculateLocalMatricesAndVectors(UniversalElement UniversalElement)
         {
@@ -211,13 +205,11 @@ namespace MES_Redone
         {
             Console.WriteLine($"\n[H] Lokalna dla Elementu {element.ID} (Węzły: {string.Join(", ", element.NodeIDs)}):");
 
-            // Wyświetlanie Macierzy LocalH (4x4)
             for (int i = 0; i < 4; i++)
             {
                 Console.Write("[");
                 for (int j = 0; j < 4; j++)
                 {
-                    // Używamy formatowania F4 dla czytelności
                     Console.Write($"{element.LocalH[i, j],12:F4}");
                 }
                 Console.WriteLine(" ]");
@@ -302,7 +294,6 @@ namespace MES_Redone
             }
         }
 
-        //---------------------------H---------------------
 
         /// <summary>
         /// Oblicza Macierz Konwekcji [Hbc] dla wszystkich krawędzi elementu z BC
@@ -323,7 +314,6 @@ namespace MES_Redone
             List<Node> elementNodes = GetElementNodes(element);
 
 
-            //po wszystkich krawędziach
             for (int edge = 0; edge < 4; edge++)
             {
                 if (bcEdges[edge] == true)
@@ -333,10 +323,8 @@ namespace MES_Redone
                     Node node1 = elementNodes[edge];
                     Node node2 = elementNodes[nodeIdx2];
 
-                    // L wyliczane z pitagorasa
                     double L = Math.Sqrt(Math.Pow(node2.X - node1.X, 2) + Math.Pow(node2.Y - node1.Y, 2));
 
-                    //Jakobian w 1d to L/2
                     double detJs = L / 2.0;
 
                     UniversalElement.Surface surfaceData = UniversalElement.SurfaceList[edge];
@@ -362,7 +350,6 @@ namespace MES_Redone
                 }
             }
 
-            //dodanie Hbc do LocalH (sumowanie udziału konwekcyjnego z objętościowym)
             for (int r = 0; r < 4; r++)
                 for (int c = 0; c < 4; c++)
                     element.LocalH[r, c] += element.LocalHbc[r, c];
@@ -375,7 +362,6 @@ namespace MES_Redone
 
             foreach (var element in Elements)
             {
-                // Przeglądanie lokalnej macierzy element.LocalHbc (4x4)
                 for (int i = 0; i < 4; i++) // Wiersz w macierzy lokalnej
                 {
 
@@ -413,21 +399,16 @@ namespace MES_Redone
         }
         public bool[] CheckBoundaryConditions(Element element)
         {
-            //krawędzie typu [1-2, 2-3, itd.]
             List<Node> elementNodes = GetElementNodes(element);
 
             bool[] bcEdges = new bool[4];
 
-            // Sprawdzanie Krawędzi 1 (węzły 0 i 1)
             bcEdges[0] = elementNodes[0].BoundaryCondition && elementNodes[1].BoundaryCondition;
 
-            // Sprawdzanie Krawędzi 2 (węzły 1 i 2)
             bcEdges[1] = elementNodes[1].BoundaryCondition && elementNodes[2].BoundaryCondition;
 
-            // Sprawdzanie Krawędzi 3 (węzły 2 i 3)
             bcEdges[2] = elementNodes[2].BoundaryCondition && elementNodes[3].BoundaryCondition;
 
-            // Sprawdzanie Krawędzi 4 (węzły 3 i 0)
             bcEdges[3] = elementNodes[3].BoundaryCondition && elementNodes[0].BoundaryCondition;
 
             return bcEdges;
@@ -463,9 +444,8 @@ namespace MES_Redone
 
                     for (int pc = 0; pc < GlobalData.n_1D_points; pc++)
                     {
-                        double w = surfaceData.Weights1d[pc]; // waga
+                        double w = surfaceData.Weights1d[pc]; 
 
-                        // Stały czynnik przed wektorem funkcji kształtu: alfa * Tot * waga * detJ
                         double factor = GlobalData.Alfa * GlobalData.Tot * w * detJs;
 
                         for (int i = 0; i < 4; i++)
@@ -520,7 +500,6 @@ namespace MES_Redone
                 {
                     for (int j = 0; j < 4; j++)
                     {
-                        //C = calka( gestosc * cw * N * N^T * detJ )
                         element.LocalC[i, j] += density * specificHeat * UniversalElement.N[pc, i] * UniversalElement.N[pc, j] * detJ * w;
                     }
                 }
@@ -531,13 +510,11 @@ namespace MES_Redone
         {
             Console.WriteLine($"\n[C] Lokalna dla Elementu {element.ID} (Węzły: {string.Join(", ", element.NodeIDs)}):");
 
-            // Wyświetlanie Macierzy LocalC (4x4)
             for (int i = 0; i < 4; i++)
             {
                 Console.Write("[");
                 for (int j = 0; j < 4; j++)
                 {
-                    // Używamy formatowania ,12:F4 dla zachowania równych kolumn
                     Console.Write($"{element.LocalC[i, j],12:F4}");
                 }
                 Console.WriteLine(" ]");
