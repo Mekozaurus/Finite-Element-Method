@@ -55,10 +55,11 @@ Elements number 9
 ```
 To execute a simulation:
 
-    - Load the target .txt file in the Program.cs main method.
+- Load the target .txt file in the Program.cs main method.
+  There are example .txt files in the /bin/Debug/net7.0 to choose from. The name of a chosen file needs to be inserted in the ```grid.LoadFromFile("Test1_4_4.txt");``` line in Program.cs main method.
 
-    - Compile and run the application using the .NET environment.
+- Compile and run the application using the .NET environment.
 
-    - Monitor the console output for minimum and maximum temperatures calculated for each time increment.
+- Monitor the console output for minimum and maximum temperatures calculated for each time increment.
 
 Developed for computational mechanics and numerical methods research.
