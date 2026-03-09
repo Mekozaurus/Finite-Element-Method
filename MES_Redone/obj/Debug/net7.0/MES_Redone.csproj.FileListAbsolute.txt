@@ -1,0 +1,15 @@
+C:\Users\Admin\source\repos\MES_Redone\MES_Redone\bin\Debug\net7.0\MES_Redone.exe
+C:\Users\Admin\source\repos\MES_Redone\MES_Redone\bin\Debug\net7.0\MES_Redone.deps.json
+C:\Users\Admin\source\repos\MES_Redone\MES_Redone\bin\Debug\net7.0\MES_Redone.runtimeconfig.json
+C:\Users\Admin\source\repos\MES_Redone\MES_Redone\bin\Debug\net7.0\MES_Redone.dll
+C:\Users\Admin\source\repos\MES_Redone\MES_Redone\bin\Debug\net7.0\MES_Redone.pdb
+C:\Users\Admin\source\repos\MES_Redone\MES_Redone\obj\Debug\net7.0\MES_Redone.csproj.AssemblyReference.cache
+C:\Users\Admin\source\repos\MES_Redone\MES_Redone\obj\Debug\net7.0\MES_Redone.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\source\repos\MES_Redone\MES_Redone\obj\Debug\net7.0\MES_Redone.AssemblyInfoInputs.cache
+C:\Users\Admin\source\repos\MES_Redone\MES_Redone\obj\Debug\net7.0\MES_Redone.AssemblyInfo.cs
+C:\Users\Admin\source\repos\MES_Redone\MES_Redone\obj\Debug\net7.0\MES_Redone.csproj.CoreCompileInputs.cache
+C:\Users\Admin\source\repos\MES_Redone\MES_Redone\obj\Debug\net7.0\MES_Redone.dll
+C:\Users\Admin\source\repos\MES_Redone\MES_Redone\obj\Debug\net7.0\refint\MES_Redone.dll
+C:\Users\Admin\source\repos\MES_Redone\MES_Redone\obj\Debug\net7.0\MES_Redone.pdb
+C:\Users\Admin\source\repos\MES_Redone\MES_Redone\obj\Debug\net7.0\MES_Redone.genruntimeconfig.cache
+C:\Users\Admin\source\repos\MES_Redone\MES_Redone\obj\Debug\net7.0\ref\MES_Redone.dll
